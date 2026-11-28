@@ -6,7 +6,6 @@
 
 ```
 python-tools/
-  flac2mkv/        FLAC/WAV + 封面图 → MKV 的 PyQt5 GUI（现役，模块化）
   spiders/         图片/音乐站点爬虫（khiscrape、yande/re 图站）
   music-rename/    按日文曲目表批量重命名音乐文件（单碟 / 多碟）
   mathvision/      Streamlit 数学公式 OCR 与 3D 可视化 Web 应用
@@ -18,14 +17,6 @@ archive/            旧版本备份（原版脚本、单文件版 GUI）与一�
 ```
 
 ## 常用工具
-
-### flac2mkv
-
-把无损音频和一张封面图合成为带长静帧画面的 MKV。依赖 `ffmpeg`/`ffprobe` 在 `PATH` 中，优先使用 NVENC/AMF/QSV，失败自动回退 CPU 编码。
-
-双击 `run.bat` 启动（要求 Python 3.11 + PyQt5），或 `python main.py`。代码按职责拆分为 `config` / `constants` / `proc` / `mediainfo` / `encoders` / `gpu_probe` / `worker` / `gui` 模块，后续开发以此版本为准。
-
-打包暂不提供：产品仍在迭代完善，单文件版及旧 spec 已移入 `archive/originals/flac2mkv-gui-single/` 供参考。
 
 ### spiders
 
@@ -54,6 +45,7 @@ Streamlit 应用，安装 `mathvision/requirements.txt` 后运行 `streamlit run
 
 ## 说明
 
+- `flac2mkv`（FLAC/WAV + 封面图 → MKV GUI）已拆分为独立仓库：`D:\Download\Code\flac2mkv`。
 - 根目录 `.vscode/` 为全仓库唯一的 IDE 配置（C++ 调试路径指向本机 MinGW，换机需自行修改）。
 - 构建产物、`__pycache__`、虚拟环境、C++ 可执行文件均已被 `.gitignore` 排除。
 - `archive/` 中的文件不再维护，保留仅为追溯历史。
