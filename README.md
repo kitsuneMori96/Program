@@ -6,8 +6,7 @@
 
 ```
 python-tools/
-  flac2mkv-gui/    FLAC/WAV + 封面图 → MKV 的 PyQt5 GUI（单文件实现）
-  flac2mkv/        同一工具的模块化重构版（main.py + flac2mkv 包）
+  flac2mkv/        FLAC/WAV + 封面图 → MKV 的 PyQt5 GUI（现役，模块化）
   spiders/         图片/音乐站点爬虫（khiscrape、yande/re 图站）
   music-rename/    按日文曲目表批量重命名音乐文件（单碟 / 多碟）
   mathvision/      Streamlit 数学公式 OCR 与 3D 可视化 Web 应用
@@ -15,22 +14,18 @@ python-tools/
   basics/          Python 练习与算法片段
 cpp/                C++ 练习源码
 scripts/            git-watch.ps1（监控 python-tools 变更并自动提交）
-archive/            旧版本备份（原版脚本）与一次性数据，仅供参考
+archive/            旧版本备份（原版脚本、单文件版 GUI）与一次性数据，仅供参考
 ```
 
 ## 常用工具
 
-### flac2mkv-gui
+### flac2mkv
 
 把无损音频和一张封面图合成为带长静帧画面的 MKV。依赖 `ffmpeg`/`ffprobe` 在 `PATH` 中，优先使用 NVENC/AMF/QSV，失败自动回退 CPU 编码。
 
-```
-python flac_and_wav_to_mkv_with_gpu.py
-```
+双击 `run.bat` 启动（要求 Python 3.11 + PyQt5），或 `python main.py`。代码按职责拆分为 `config` / `constants` / `proc` / `mediainfo` / `encoders` / `gpu_probe` / `worker` / `gui` 模块，后续开发以此版本为准。
 
-PyInstaller 打包需在本目录执行：`pyinstaller flac_and_wav_to_mkv_with_gpu.spec`。
-
-`flac2mkv/` 是同一功能的模块化版本，用 `run.bat` 启动（要求 Python 3.11 + PyQt5）。
+打包暂不提供：产品仍在迭代完善，单文件版及旧 spec 已移入 `archive/originals/flac2mkv-gui-single/` 供参考。
 
 ### spiders
 
